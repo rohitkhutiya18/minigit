@@ -1,9 +1,9 @@
 import { AppDataSource } from "../../config/db.config.js";
 import { userEntity } from "../../entities/User.Entity.js";
-import { createUserService, loginUserService } from "../../services/user.service.js";
+import { createUserService, getAllUsers, loginUserService } from "../../services/user.service.js";
 
 
-interface createUserType {
+export interface createUserType {
   name: string;
   email: string;
   password: string;
@@ -11,6 +11,9 @@ interface createUserType {
 
 export const userResolver = {
   Query: {
+    users:()=>{
+        return getAllUsers();
+    },
     getUserById: async () => {
       const userRepositroy = AppDataSource.getRepository(userEntity);
 

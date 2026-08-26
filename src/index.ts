@@ -1,11 +1,11 @@
 import { ApolloServer } from "apollo-server";
 import { AppDataSource } from "./config/db.config.js";
-import { userResolver } from "./graphql/user/user.resolver.js";
 import { typeDefs } from "./graphql/schema.js";
+import { resolvers } from "./resolvers/resolvers.js";
 
 const server = new ApolloServer({
   typeDefs,
-  resolvers:userResolver
+  resolvers
 })
 
 AppDataSource.initialize().then(()=>{

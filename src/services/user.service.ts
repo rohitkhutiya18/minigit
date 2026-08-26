@@ -40,3 +40,7 @@ export const loginUserService = async function (email:string,password:string) {
 
     return {name:isExist.name,email:isExist.email,id:isExist.id,refreshToken,accessToken}
 }
+
+export const getAllUsers = async function () {
+    return await userRepository.find();
+} 
