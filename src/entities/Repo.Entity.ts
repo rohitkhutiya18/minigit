@@ -9,16 +9,17 @@ import {
 } from "typeorm";
 import { userEntity } from "./User.Entity.js";
 import { commitEntity } from "./Commit.Entity.js";
+import { commentEntity } from "./Comment.Entity.js";
 
 @Entity()
 export class repoEntity {
   @PrimaryGeneratedColumn("uuid")
   id!: string;
 
-  @Column({type:'varchar'})
+  @Column({ type: "varchar" })
   title!: string;
 
-  @Column({type:'varchar'})
+  @Column({ type: "varchar" })
   description!: string;
 
   @ManyToOne(() => userEntity, (user) => user.repos, {
@@ -29,6 +30,9 @@ export class repoEntity {
 
   @OneToMany(() => commitEntity, (commit) => commit.id)
   commits!: commitEntity[];
+
+  @OneToMany(() => commentEntity, (comments) => comments.repo)
+  comments!: commentEntity[];
 
   @CreateDateColumn()
   createdAt!: Date;

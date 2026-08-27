@@ -20,3 +20,8 @@ export const refreshTokenFunction = async function (id:string) {
 
     return token;
 }
+
+export const decodeAccessToken = async function (token:string) {
+      const decode = jwt.verify(token,'access');
+      return decode;
+}

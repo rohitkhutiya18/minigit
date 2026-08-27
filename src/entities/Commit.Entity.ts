@@ -11,18 +11,18 @@ import { userEntity } from "./User.Entity.js";
 @Entity()
 export class commitEntity {
   @PrimaryGeneratedColumn("uuid")
-  id!:string;
+  id!: string;
 
-  // @Column({type:'varchar'})
-  // message!:string;
+  @Column({ type: "varchar" })
+  message!: string;
 
   @ManyToOne(() => repoEntity, (repo) => repo.id, {
     onDelete: "CASCADE",
   })
-  repoId!: repoEntity;
+  repo!: repoEntity;
 
   @ManyToOne(() => userEntity, (user) => user.id)
-  userId!: userEntity;
+  author!: userEntity;
 
   @CreateDateColumn()
   createdAt!: Date;

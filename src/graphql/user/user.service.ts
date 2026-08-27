@@ -1,8 +1,8 @@
 import bcrypt from "bcryptjs"
-import { AppDataSource } from "../config/db.config.js"
-import { userEntity } from "../entities/User.Entity.js"
-import { findUserByEmail } from "../repository/user.repository.js"
-import {  accessTokenFunction, refreshTokenFunction } from "../utils/token.js"
+import { AppDataSource } from "../../config/db.config.js"
+import { userEntity } from "../../entities/User.Entity.js"
+import { findUserByEmail } from "../../repository/user.repository.js"
+import {  accessTokenFunction, refreshTokenFunction } from "../../utils/token.js"
 
 const userRepository = AppDataSource.getRepository(userEntity)
 export const createUserService = async function (email:string,name:string,password:string) {

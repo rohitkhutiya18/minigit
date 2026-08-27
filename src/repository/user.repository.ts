@@ -8,3 +8,7 @@ export const findUserByEmail = async (email: string) =>{
     return exist;
   }
 
+export const findUserByUserId = async (id:string)=>{
+  return await userRepository.findOne({where:{id:id}})
+} 
+

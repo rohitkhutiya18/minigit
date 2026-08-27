@@ -1,6 +1,6 @@
 import { AppDataSource } from "../../config/db.config.js";
 import { userEntity } from "../../entities/User.Entity.js";
-import { createUserService, getAllUsers, loginUserService } from "../../services/user.service.js";
+import { createUserService, getAllUsers, loginUserService } from "./user.service.js";
 
 
 export interface createUserType {
